@@ -400,9 +400,9 @@ private slots:
     void trimArgsScaleTheShorterSide();
     void exportHeightsNeverUpscale();
     void thumbnailPastTheLastFrameShowsTheLastOne();
-    void themeAccentReadsOmarchyColors();
+    void themeAccentReadsSigmaOSColors();
     void themeAccentForegroundKeepsContrast();
-    void themeFollowsOmarchyInstalledLater();
+    void themeFollowsSigmaOSInstalledLater();
     void themeFollowsASymlinkSwitch();
     void themeFollowsHyprlandRounding();
     void translatorFallsBackToEnglish();
@@ -2736,11 +2736,11 @@ void BackendTests::thumbnailPastTheLastFrameShowsTheLastOne() {
     QVERIFY(ffmpeg::thumbnail(perFive, 9.9, 36) != ffmpeg::thumbnail(perFive, 0.0, 36));
 }
 
-void BackendTests::themeAccentReadsOmarchyColors() {
+void BackendTests::themeAccentReadsSigmaOSColors() {
     const QString fallback = QStringLiteral("#FFD60A");
     const QString colorsPath = m_dir.filePath(QStringLiteral("colors.toml"));
 
-    // No file at all — the non-omarchy case — keeps the fallback.
+    // No file at all — the non-sigmaos case — keeps the fallback.
     QCOMPARE(Theme::readAccent(m_dir.filePath(QStringLiteral("missing.toml"))), fallback);
 
     const auto writeColors = [&colorsPath](const char *contents) {
@@ -2749,7 +2749,7 @@ void BackendTests::themeAccentReadsOmarchyColors() {
         file.write(contents);
     };
 
-    writeColors("# omarchy theme\n"
+    writeColors("# sigmaos theme\n"
                 "mode = \"dark\"\n"
                 "background = \"#121212\"\n"
                 "accent = \"#33ccff\"\n");
@@ -2811,11 +2811,11 @@ void BackendTests::themeAccentForegroundKeepsContrast() {
     QCOMPARE(Theme(dir.path()).accentForeground(), QStringLiteral("black"));
 }
 
-void BackendTests::themeFollowsOmarchyInstalledLater() {
-    // The app starts before Omarchy's state directory exists, and picks up
+void BackendTests::themeFollowsSigmaOSInstalledLater() {
+    // The app starts before SigmaOS's state directory exists, and picks up
     // the accent once a theme lands there, without a restart.
     QTemporaryDir dir;
-    const QString current = dir.filePath(QStringLiteral("state/omarchy/current"));
+    const QString current = dir.filePath(QStringLiteral("state/sigmaos/current"));
     Theme theme(current);
     QCOMPARE(theme.accent(), QStringLiteral("#FFD60A"));
 
@@ -2899,8 +2899,8 @@ void BackendTests::translatorFollowsTheLanguageFile() {
     QTRY_COMPARE(translator.language(), QStringLiteral("en"));
     QVERIFY(translator.translate("Main", "Export").isNull());
 
-    // A first pick can create Omarchy's config directory, too.
-    const QString later = dir.filePath(QStringLiteral("config/omarchy/language"));
+    // A first pick can create SigmaOS's config directory, too.
+    const QString later = dir.filePath(QStringLiteral("config/sigmaos/language"));
     Translator fresh(later, dir.path());
     QCOMPARE(fresh.language(), QStringLiteral("en"));
     QVERIFY(QDir().mkpath(QFileInfo(later).absolutePath()));
@@ -3059,7 +3059,7 @@ void BackendTests::qmlDialogsAnswerFromTheKeyboard() {
     QTest::keyClick(window, Qt::Key_Left);
     QCOMPARE(focused(), QStringLiteral("Export"));
 
-    // On Omarchy's default the corners are sharp, like the windows.
+    // On SigmaOS's default the corners are sharp, like the windows.
     QQuickItem *cancel = dialogButton(window, QStringLiteral("Cancel"));
     QVERIFY(cancel);
     QCOMPARE(cancel->property("background").value<QQuickItem *>()->property("radius").toDouble(), 0.0);

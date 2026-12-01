@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 
-// A dialog button the way Omarchy's apps draw them (Omawrite's square dialog
+// A dialog button the way SigmaOS's apps draw them (Omawrite's square dialog
 // buttons, as Plain uses them): the window's corners, capped small, a bright
 // border on the one with focus, and the accent on the primary one. Its
 // mnemonic letter is underlined, and that letter presses it, with or without

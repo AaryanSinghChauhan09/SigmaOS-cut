@@ -5,7 +5,7 @@
 #include <QProcess>
 #include <QTimer>
 
-// Follows the Omarchy accent live, hands QML a readable color to put on it,
+// Follows the SigmaOS accent live, hands QML a readable color to put on it,
 // and tracks Hyprland's window rounding as radius.
 class Theme : public QObject {
     Q_OBJECT

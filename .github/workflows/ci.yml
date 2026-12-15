@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
@@ -27,8 +27,6 @@ jobs:
       - run: cargo fmt --all -- --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo build --verbose
-      - name: Use GNU coreutils for differential tests
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends --allow-remove-essential coreutils-from-gnu
       - name: Pin GNU coreutils 9.4 for parity tests
         run: |
           curl -fsSL -o /tmp/coreutils.deb "https://archive.ubuntu.com/ubuntu/pool/main/c/coreutils/coreutils_9.4-3ubuntu6.3_amd64.deb"

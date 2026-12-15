@@ -2,10 +2,22 @@
 name = "sigmaos-cut"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.75"
+authors = ["SigmaOS Contributors"]
+description = "SigmaOS cut — select parts of lines"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-cut"
+publish = false
+
+[lib]
+name = "sigmaos_cut"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
 [[bin]]
 name = "sigmaos-cut"
 path = "src/main.rs"
+
 [dependencies]
-serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+pretty_assertions = "1.4"

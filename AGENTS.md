@@ -5,9 +5,10 @@ Machine-readable rules for AI agents working in this repository.
 ## Build & Test
 
 ```sh
-cmake -S . -B build
-cmake --build build
-ctest --test-dir build
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
 ## Rules
@@ -19,4 +20,26 @@ ctest --test-dir build
 - GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
 - Docs live in the GitHub Wiki; keep `docs/` minimal staging content.
 - Follow SOLID, DRY, KISS, YAGNI; fail-fast errors; secure defaults.
+- No unsafe code (`#![forbid(unsafe_code)]`).
+- No hardcoded secrets — env vars or secret manager only.
+- GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
+- Single `main` branch; feature branches only for work needing tests.
+- Tests follow AAA pattern.
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
+- NO DEMO & NO STUB — real working code only.
+- Fidelity target: byte-identical observable behaviour vs the reference
+  tool where applicable.
+
+## Component notes
+
+- Faithful port of the GNU coreutils `cut` engine: `set-fields.c`
+  LIST parser (ranges, `N-`, `-M`, blanks, complement, overflow
+  diagnostics) and the `cut.c` byte/field state machines, including
+  the field-1 lookahead buffering and `delim==line_delim` peek logic.
+- `src/lib.rs` is the engine (`set_fields`, `cut_bytes`, `cut_fields`,
+  `quotef` — a clean-room port of gnulib `quotearg` shell-escape
+  style with colon quoting for diagnostics); `src/main.rs` is the CLI
+  (getopt_long emulation, multi-file + stdin handling).
+- Differential contract: output must stay byte-identical to GNU
+  `cut` for the supported option surface; extend `tests/` fixtures
+  when adding cases.

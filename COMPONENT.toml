@@ -1,8 +1,20 @@
 [component]
-name = "sigmaos-cut"
-id = "sigmaos-cut"
-kind = "component"
+name = "SigmaOS-cut"
+tier = 2
+stability = "stable"
+language = "rust"
 license = "GPL-3.0-or-later"
+description = "cut(1)-compatible selection of bytes, characters and fields"
+upstream = []
+
+[contract]
+provides = ["cut"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "21 integration tests; byte-identical vs GNU cut (6000-case differential fuzz)"
+next_milestone = "Maintained"
 
 [component.metadata]
 category = "sigmaos"

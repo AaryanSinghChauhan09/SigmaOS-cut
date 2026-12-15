@@ -27,4 +27,9 @@ jobs:
       - run: cargo fmt --all -- --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo build --verbose
+      - name: Pin GNU coreutils 9.4 for parity tests
+        run: |
+          curl -fsSL -o /tmp/coreutils.deb "https://archive.ubuntu.com/ubuntu/pool/main/c/coreutils/coreutils_9.4-3ubuntu6.3_amd64.deb"
+          sudo dpkg -x /tmp/coreutils.deb /opt/gnu94
+          echo "/opt/gnu94/usr/bin" >> "$GITHUB_PATH"
       - run: cargo test --verbose

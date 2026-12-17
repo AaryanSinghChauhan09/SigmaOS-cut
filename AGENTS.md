@@ -43,3 +43,7 @@ cargo fmt --check
 - Differential contract: output must stay byte-identical to GNU
   `cut` for the supported option surface; extend `tests/` fixtures
   when adding cases.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-cut-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.

@@ -1,6 +1,6 @@
 ---
 name: sigmaos-cut-maintenance
-description: Maintain SigmaOS-cut (sigmaos): cut(1)-compatible selection of bytes, characters and fields
+description: "Maintain SigmaOS-cut (sigmaos): cut(1)-compatible selection of bytes, characters and fields"
 ---
 
 # SigmaOS-cut Maintenance & Parity Skill

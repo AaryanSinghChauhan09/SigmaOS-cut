@@ -162,7 +162,7 @@ fn getopt_error(msg: String) -> ! {
 }
 
 /// Resolve a (possibly abbreviated) long option name.
-fn resolve_long(name: &str) -> Result<&'static LongOpt, String> {
+fn resolve_long(name: &str, disp: &str) -> Result<&'static LongOpt, String> {
     let matches: Vec<&LongOpt> = LONGOPTS
         .iter()
         .filter(|o| o.name.starts_with(name))
@@ -174,7 +174,7 @@ fn resolve_long(name: &str) -> Result<&'static LongOpt, String> {
             let poss: Vec<String> = matches.iter().map(|o| format!("'--{}'", o.name)).collect();
             Err(format!(
                 "option '--{}' is ambiguous; possibilities: {}",
-                name,
+                disp,
                 poss.join(" ")
             ))
         }
@@ -223,7 +223,7 @@ fn parse_args(args: &[OsString]) -> Opts {
                 Some(v) => format!("{}={}", name, v),
                 None => name.to_string(),
             };
-            let opt = match resolve_long(name) {
+            let opt = match resolve_long(name, &display) {
                 Ok(op) => op,
                 Err(mut e) => {
                     if e.starts_with("unrecognized option") {

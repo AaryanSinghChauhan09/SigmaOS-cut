@@ -1,6 +1,6 @@
 # SigmaOS-cut
 
-SigmaOS -cut component.
+cut(1)-compatible selection of bytes, characters and fields.
 
 ## Overview
 

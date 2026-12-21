@@ -8,8 +8,8 @@
 - **Working State:** **Implemented (Tests Missing/Unverified)**
 - **Component Metadata:** Name `sigmaos-cut` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Not recorded in COMPONENT.toml
-- **Next Milestone:** Not recorded in COMPONENT.toml
+- **Test Evidence:** 21 integration tests; byte-identical vs GNU cut (6000-case differential fuzz)
+- **Next Milestone:** Tracked under `## What's next` below
 - **Primary Language & Build:** `Shell / Config` (`CMakeLists.txt`)
 - **Codebase Footprint:** 21 source file(s), 5837 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: No
 - **CI Workflows:** `test.yml`

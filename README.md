@@ -1,6 +1,6 @@
 # SigmaOS cut
 
-A faithful port of the GNU coreutils `cut(1)` utility: select bytes,
+SigmaOS-native `cut(1)` utility: select bytes,
 characters, or fields from each line of input.
 
 ## Usage
